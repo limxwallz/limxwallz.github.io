@@ -135,7 +135,8 @@ const marcas = [
   /* portada */
   .portada { min-height: min(100svh, 860px); display: grid; align-items: center; padding-top: 7rem; padding-bottom: 5rem; }
   .pausa { position: absolute; z-index: 4; right: var(--margen); bottom: 1.2rem; display: none; padding: 0.45rem 0.9rem; border: 0; background: var(--papel); color: var(--ciruela); font: 500 0.95rem var(--sans); cursor: pointer; }
-  :global(.anima) .pausa { display: block; }
+  :global(.js) .pausa { display: block; }
+  :global(.js:not(.anima)) .pausa { position: fixed; z-index: 30; right: 1.2rem; padding: 0.8rem 1.3rem; background: var(--lila); font-size: 1.05rem; box-shadow: 0 6px 20px rgb(79 66 89 / 0.35); }
   .portada .dentro { width: 100%; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
   h1 { font-size: clamp(5.2rem, 12vw, 10rem); line-height: 0.82; letter-spacing: -0.025em; }
   .soy { display: block; font-size: 0.24em; font-style: italic; letter-spacing: 0; line-height: 1.2; color: var(--malva-texto); }

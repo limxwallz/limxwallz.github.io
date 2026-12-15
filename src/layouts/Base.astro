@@ -26,8 +26,11 @@ const og = Astro.site ? new URL(`${base}compartir.jpg`, Astro.site).href : undef
       }}
     />
     <script is:inline>
-      // Anima salvo que la persona haya pedido menos movimiento. Con ?animar en el link se fuerza, para probar.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('animar'))
+      // Anima salvo que el dispositivo pida menos movimiento. En ese caso se puede activar con el botón (o con ?animar en el link).
+      let activado = false;
+      try { activado = localStorage.getItem('movimiento') === 'si'; } catch {}
+      document.documentElement.classList.add('js');
+      if (activado || !matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('animar'))
         document.documentElement.classList.add('anima');
     </script>
     <meta name="theme-color" content="#f5efe6" />

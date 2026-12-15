@@ -117,7 +117,16 @@ if (marcas) {
 // Portada: pausa y profundidad con el mouse
 const portada = document.querySelector<HTMLElement>('[data-portada]');
 const pausa = document.querySelector<HTMLButtonElement>('[data-pausa]');
+if (quieto && pausa) pausa.textContent = '✦ Activar movimiento';
 pausa?.addEventListener('click', () => {
+  if (quieto) {
+    try { localStorage.setItem('movimiento', 'si'); } catch { /* sin almacenamiento: alcanza con el link */ }
+    const url = new URL(location.href);
+    url.searchParams.set('animar', '');
+    url.hash = '';
+    location.href = url.href;
+    return;
+  }
   const quieta = portada!.classList.toggle('quieta');
   pausa.textContent = quieta ? 'Reanudar movimiento' : 'Pausar movimiento';
 });
