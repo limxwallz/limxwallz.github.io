@@ -13,7 +13,7 @@ import { wa } from '@/wa.ts';
 import munay from '@/assets/munay.webp';
 import opticaVuoto from '@/assets/optica-vuoto.webp';
 
-const { mail, whatsapp, linkedin, mensajes, rubros } = (await getEntry('config', 'site'))!.data;
+const { mail, whatsapp, instagram, linkedin, mensajes, rubros } = (await getEntry('config', 'site'))!.data;
 const marcas = [
   { nombre: 'Munay', rubro: 'Dietética', ig: 'munay.almacen.natural', tono: '#eacb9f', img: munay, giro: -2.6 },
   { nombre: 'Óptica Vuoto', rubro: 'Óptica', ig: 'opticavuoto', tono: '#bfe3e0', img: opticaVuoto, giro: 1.4 },
@@ -120,6 +120,7 @@ const marcas = [
         <dl>
           <div><dt class="mano">WhatsApp</dt><dd><a href={wa(whatsapp.numero, mensajes.hola)}>{whatsapp.visible}</a></dd></div>
           <div><dt class="mano">Mail</dt><dd><a href={`mailto:${mail}`}>{mail}</a></dd></div>
+          <div><dt class="mano">Instagram</dt><dd><a href={instagram.url} target="_blank" rel="noopener">{instagram.visible}</a></dd></div>
           <div><dt class="mano">LinkedIn</dt><dd><a href={linkedin.url}>{linkedin.visible}</a></dd></div>
         </dl>
       </div>

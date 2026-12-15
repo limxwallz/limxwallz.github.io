@@ -10,6 +10,7 @@ const config = defineCollection({
     descripcion: z.string(),
     mail: z.string(),
     whatsapp: z.object({ visible: z.string(), numero: z.string() }),
+    instagram: z.object({ visible: z.string(), url: z.string() }),
     linkedin: z.object({ visible: z.string(), url: z.string() }),
     mensajes: z.object({ hola: z.string(), planes: z.string() }),
     rubros: z.array(z.string()),
