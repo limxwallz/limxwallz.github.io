@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import antes from '@/assets/rafaela-antes.webp';
+import despues from '@/assets/rafaela-despues.webp';
+const medidas = { widths: [400, 738], sizes: '400px' };
+---
+
+<div class="marco">
+  <span class="mano rotulo izq" aria-hidden="true">antes</span>
+  <span class="mano rotulo der" aria-hidden="true">después</span>
+  <div class="equipo">
+  <p class="perfil" aria-hidden="true">rafaelacapital</p>
+  <div class="comparador" data-comparador>
+    <Image src={despues} alt="Instagram de Rafaela Capital después: placas propias en blanco, rojo y gris" {...medidas} />
+    <Image class="antes" src={antes} alt="Instagram de Rafaela Capital antes: capturas de notas y fotos sueltas" {...medidas} />
+    <span class="linea" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar el antes y el después de Rafaela Capital" />
+  </div>
+  </div>
+</div>
+
+<style>
+  .equipo { overflow: hidden; border: 8px solid var(--ciruela); border-radius: 34px; background: #fff; box-shadow: 0 20px 44px rgb(79 66 89 / 0.28); padding-bottom: 1.6rem; }
+  .perfil { padding: 1.1rem 1rem 0.9rem; text-align: center; font-weight: 500; color: #111; }
+  .marco { position: relative; width: min(400px, 100%); margin-inline: auto; padding-top: 3rem; }
+  .rotulo { position: absolute; top: 0; font-size: 2.1rem; color: var(--ciruela); }
+  .izq { left: 8%; rotate: -5deg; }
+  .der { right: 6%; rotate: 4deg; }
+  .comparador { --corte: 50%; position: relative; overflow: hidden; }
+  .equipo:has(:focus-visible) { outline: 3px solid var(--ciruela); outline-offset: 5px; }
+  .comparador :global(img) { width: 100%; }
+  .comparador :global(.antes) { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+  .linea { position: absolute; inset: 0 auto 0 var(--corte); width: 4px; translate: -50%; background: var(--ciruela); pointer-events: none; }
+  .linea svg { position: absolute; top: 50%; left: 50%; width: 50px; padding: 11px; max-width: none; translate: -50% -50%; border-radius: 50%; background: var(--ciruela); color: var(--papel); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-comparador]').forEach((caja) => {
+    const control = caja.querySelector('input')!;
+    const mover = () => caja.style.setProperty('--corte', `${control.value}%`);
+    control.addEventListener('input', mover);
+    mover();
+
+    // La primera vez que aparece, se mueve solo para mostrar que se puede deslizar
+    if (!document.documentElement.classList.contains('anima')) return;
+    let tocado = false;
+    ['pointerdown', 'input', 'keydown'].forEach((e) => control.addEventListener(e, () => (tocado = true)));
+    new IntersectionObserver(([entrada], obs) => {
+      if (!entrada?.isIntersecting) return;
+      obs.disconnect();
+      const inicio = performance.now();
+      const paso = (ahora: number) => {
+        if (tocado) return;
+        const t = Math.min((ahora - inicio) / 2600, 1);
+        control.value = String(50 + Math.sin(t * Math.PI * 2) * 36 * (1 - t * 0.3));
+        mover();
+        if (t < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }, { threshold: 0.5 }).observe(caja);
+  });
+</script>

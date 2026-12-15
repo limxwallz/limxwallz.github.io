@@ -1,0 +1,15 @@
+# Datos que se repiten en toda la página. Se cambian acá, una sola vez.
+nombre: Li
+titulo: Li, community manager en Rafaela
+descripcion: Soy Brisa Bono, pero todos me dicen Li. Impulso tus redes para que tu marca se vea, se escuche y se elija. Estrategia, diseño, contenido y métricas.
+mail: libonorossi@gmail.com
+whatsapp:
+  visible: 3496 558395
+  numero: "5493496558395"
+linkedin:
+  visible: linkedin.com/in/brisa-bono
+  url: https://www.linkedin.com/in/brisa-bono/
+mensajes:
+  hola: "¡Hola Li! Vi tu página y quiero contarte sobre mi marca."
+  planes: "¡Hola Li! Vi tu página y me gustaría conocer tus planes."
+rubros: [Finanzas, Dietética, Óptica, Farmacia, Cosmética, Estudios jurídicos, Ferretería, Mueblería, Armería, Servicios fúnebres]

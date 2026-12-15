@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import Firma from '@/components/Firma.astro';
+import { wa } from '@/wa.ts';
+const { nombre, whatsapp, mensajes } = (await getEntry('config', 'site'))!.data;
+const links = [
+  ['#sobre-mi', 'Sobre mí'],
+  ['#como-trabajo', 'Cómo trabajo'],
+  ['#marcas', 'Marcas'],
+];
+---
+
+<header>
+  <a class="nombre" href="#inicio" aria-label={`${nombre}, ir al inicio`}><Firma /></a>
+  <nav aria-label="Secciones">
+    <ul>{links.map(([url, texto]) => <li><a href={url}>{texto}</a></li>)}</ul>
+  </nav>
+  <a class="boton" href={wa(whatsapp.numero, mensajes.hola)}>Escribime</a>
+</header>
+
+<style>
+  header { transition: background-color 0.3s, padding 0.3s; }
+  header { background: var(--papel); }
+  header.abajo { padding-block: 0.6rem; box-shadow: 0 2px 16px rgb(79 66 89 / 0.14); }
+  header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 2rem; padding-inline: var(--margen); }
+  header:not(.abajo) { padding-block: 1rem; }
+  .nombre { width: 2.9rem; color: var(--ciruela); margin-right: auto; }
+  ul { display: flex; gap: 2rem; }
+  li a { display: block; padding: 0.5rem 0; text-decoration: none; }
+  li a:hover { text-decoration: underline; text-decoration-color: var(--malva); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .boton { padding: 0.6rem 1.2rem; }
+  @media (max-width: 760px) { nav { display: none; } }
+</style>

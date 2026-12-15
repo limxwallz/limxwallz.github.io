@@ -1,0 +1,20 @@
+---
+interface Props { palabras: string[]; tono: 'lavanda' | 'ciruela'; giro: number }
+const { palabras, tono, giro } = Astro.props;
+// Se repite para llegar de borde a borde en pantallas anchas
+const vueltas = [0, 1, 2, 3, 4, 5, 6].slice(0, palabras.length > 6 ? 3 : 7);
+---
+
+<div data-banda class:list={['banda', tono]} style={`rotate:${giro}deg`}>
+  {vueltas.map((v) => (
+    <ul aria-hidden={v > 0 ? 'true' : undefined}>{palabras.map((p) => <li>{p}</li>)}</ul>
+  ))}
+</div>
+
+<style>
+  .banda { display: flex; margin-inline: calc(50% - 50vw - 40px); padding: 0.85rem 0; overflow: hidden; white-space: nowrap; font: italic 500 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--serif); }
+  .lavanda { background: var(--lavanda); color: var(--ciruela); }
+  .ciruela { background: var(--ciruela); color: var(--papel); }
+  ul { display: flex; flex: none; transform: translateX(var(--avance, 0)); }
+  li::after { content: '✦'; font: normal 1.1rem var(--sans); margin: 0 1.1rem; vertical-align: 0.15em; opacity: 0.8; }
+</style>

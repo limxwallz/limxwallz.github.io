@@ -1,0 +1,34 @@
+/* Corazón del doble toque */
+.corazon { position: absolute; top: 50%; left: 50%; width: 45%; translate: -50% -50%; color: #fff; filter: drop-shadow(0 4px 14px rgb(79 66 89 / 0.6)); opacity: 0; pointer-events: none; }
+.gusta .corazon { animation: corazon 1s ease-out; }
+@keyframes corazon {
+  0% { opacity: 0; scale: 0.3; }
+  20% { opacity: 1; scale: 1.2; }
+  35%, 70% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.1; }
+}
+
+/* Portada: primero Brisa Bono, después se escribe "Li" */
+.anima .portada .soy, .anima .portada .nom, .anima .portada .bono { animation: entra 0.7s ease-out backwards; }
+.anima .portada .nom { animation-delay: 0.15s; }
+.anima .portada .bono { animation-delay: 0.4s; }
+.anima .apodo .dicen { animation: escribe 0.9s linear 1.1s backwards; }
+.anima .apodo .firma path:not(.punto) { stroke-dasharray: 1; animation: traza 0.5s ease-in-out 2s backwards; }
+.anima .apodo .firma path:nth-child(2) { animation-duration: 0.35s; animation-delay: 2.55s; }
+.anima .apodo .firma .punto { animation: entra 0.15s 2.95s backwards; }
+
+/* La polaroid cae, se pega la cinta y se estampa el sello */
+.anima .foto { animation: cae 0.75s cubic-bezier(0.3, 1.3, 0.5, 1) 0.3s backwards; }
+.anima .foto .cinta { animation: pega 0.3s ease-out 1s backwards; }
+.anima .foto .sello { animation: estampa 0.35s cubic-bezier(0.5, 0, 0.6, 1) 1.5s backwards; }
+
+/* Hablemos se subraya a mano */
+.anima .subraya path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.9s ease-in-out 0.3s, opacity 0.01s 0.3s; }
+.anima .visto .subraya path { stroke-dashoffset: 0; opacity: 1; }
+
+@keyframes entra { from { opacity: 0; } }
+@keyframes escribe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes traza { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cae { from { opacity: 0; translate: 40px -90px; rotate: 14deg; } }
+@keyframes pega { from { opacity: 0; scale: 1.5; } }
+@keyframes estampa { from { opacity: 0; scale: 1.9; } }

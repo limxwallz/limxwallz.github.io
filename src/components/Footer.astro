@@ -1,0 +1,10 @@
+---
+import { getEntry } from 'astro:content';
+const { nombre } = (await getEntry('config', 'site'))!.data;
+---
+
+<footer><p>{nombre}, community manager</p><p>Rafaela, Santa Fe</p></footer>
+
+<style>
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding: 1.5rem var(--margen); background: var(--ciruela); color: var(--lila); font-size: 1rem; }
+</style>

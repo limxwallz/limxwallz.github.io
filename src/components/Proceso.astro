@@ -1,0 +1,121 @@
+---
+// Los pasos pasan al costado y la pantalla del celular acompaña
+import { Image } from 'astro:assets';
+import posteo from '@/assets/posteos/munay-caramelos.webp';
+const pasos = [
+  ['Te conozco', 'Un formulario inicial para entender tu marca, tu público y tus objetivos.'],
+  ['Planifico', 'Estrategia y calendario mensual, que revisamos juntos antes de publicar.'],
+  ['Creo', 'Diseño, edito y escribo. Si hay que grabar reels o sacar fotos, también lo hago yo.'],
+  ['Mido', 'Analizo las métricas y ajusto para seguir mejorando.'],
+];
+const dias = Array.from({ length: 28 }, (_, i) => ({ 1: 'p', 3: 'h', 4: 'h', 6: 'r', 9: 'h', 10: 'p', 12: 'h', 15: 'r', 17: 'h', 18: 'p', 20: 'h', 23: 'h', 24: 'p', 26: 'h' } as Record<number, string>)[i]);
+---
+
+<div class="proceso" data-proceso data-paso="0">
+  <ol>
+    {pasos.map(([titulo, texto], i) => (
+      <li data-i={i}>
+        <span class="numero" aria-hidden="true">{i + 1}</span>
+        <div><h3>{titulo}</h3><p>{texto}</p></div>
+      </li>
+    ))}
+  </ol>
+  <div class="fija" aria-hidden="true">
+    <div class="celu">
+      <div class="pant p0">
+        <strong>Contame de tu marca</strong>
+        {['¿Qué hacés?', '¿A quién le hablás?', '¿Qué querés lograr?'].map((q, i) => (
+          <div class="campo" style={`--d:${i * 0.35 + 0.3}s`}><span>{q}</span><i></i><i></i></div>
+        ))}
+        <div class="enviar">Listo</div>
+      </div>
+      <div class="pant p1">
+        <strong>Tu mes</strong>
+        <div class="dias">{dias.map((d, i) => <i class={d} style={`--d:${i * 0.035 + 0.2}s`}></i>)}</div>
+        <ul><li><i class="p"></i>Posteo</li><li><i class="h"></i>Historia</li><li><i class="r"></i>Reel</li></ul>
+      </div>
+      <div class="pant p2">
+        <strong>Diseño</strong>
+        <div class="lienzo"><Image src={posteo} alt="" width={238} /><b></b><b></b><b></b><b></b></div>
+        <div class="paleta"><i style="background:#8b4a1f"></i><i style="background:#b87333"></i><i style="background:#e8cfae"></i><i style="background:#5f7d3a"></i></div>
+        <div class="copy"><i></i><i></i><i></i></div>
+      </div>
+      <div class="pant p3">
+        <strong>Cómo nos fue</strong>
+        <svg viewBox="0 0 220 130" fill="none"><path d="M0 129H220M0 86H220M0 43H220" stroke="#E4DAEC" /><path class="curva" pathLength="1" d="M4 112C30 104 40 92 62 94S98 70 120 72 158 40 176 42 204 20 216 12" stroke="#4F4259" stroke-width="5" stroke-linecap="round" /></svg>
+        <div class="nota mano" style="--d:.9s">✦ qué funcionó</div>
+        <div class="nota mano" style="--d:1.15s">✦ qué ajustamos</div>
+        <div class="nota mano" style="--d:1.4s">✦ qué probamos el mes que viene</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .proceso { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+  ol > li { min-height: 74vh; display: flex; align-items: center; gap: 2.2rem; opacity: 0.28; transition: opacity 0.4s; }
+  @media (min-width: 861px) { ol > li:is(:first-child, :last-child) { min-height: 100vh; } }
+  .proceso[data-paso='0'] li[data-i='0'], .proceso[data-paso='1'] li[data-i='1'], .proceso[data-paso='2'] li[data-i='2'], .proceso[data-paso='3'] li[data-i='3'] { opacity: 1; }
+  .numero { flex: none; width: 0.62em; font: 500 clamp(7rem, 13vw, 12rem)/0.8 var(--serif); font-feature-settings: 'lnum' 1; color: transparent; -webkit-text-stroke: 2px var(--malva); }
+  h3 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); margin-bottom: 0.7rem; }
+  ol p { font-size: 1.3rem; line-height: 1.45; max-width: 24rem; }
+
+  .fija { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+  .celu { position: relative; width: 300px; height: min(590px, 80vh); overflow: hidden; border: 9px solid var(--ciruela); border-radius: 42px; background: var(--papel); box-shadow: 0 26px 60px rgb(79 66 89 / 0.32); rotate: 3deg; transition: rotate 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); }
+  [data-paso='1'] .celu { rotate: -3deg; }
+  [data-paso='2'] .celu { rotate: 2deg; }
+  [data-paso='3'] .celu { rotate: -1.5deg; }
+  .pant { position: absolute; inset: 0; padding: 2.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; background: var(--papel); transform: translateY(102%); visibility: hidden; transition: transform 0.65s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s 0.65s; }
+  .p0, [data-paso='1'] .p1, [data-paso='2'] :is(.p1, .p2), [data-paso='3'] .pant { transform: none; visibility: visible; transition-delay: 0s; }
+  .pant strong { font: 500 1.9rem/1 var(--serif); color: var(--ciruela); }
+  .pant i { display: block; font-style: normal; }
+
+  .campo { display: grid; gap: 0.5rem; padding: 0.9rem; background: var(--lavanda); font-size: 1rem; font-weight: 500; color: var(--ciruela); }
+  .campo i { height: 8px; background: var(--malva); transform-origin: left; }
+  .campo i + i { width: 62%; }
+  .enviar { margin-top: auto; padding: 0.7rem; text-align: center; background: var(--ciruela); color: var(--papel); font-weight: 500; }
+
+  .dias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; flex: 1; }
+  .dias i { background: #f0e9f3; }
+  .p1 i.p { background: var(--ciruela); } .p1 i.h { background: var(--lila); } .p1 i.r { background: #d9a679; }
+  .p1 ul { display: flex; justify-content: space-between; font-size: 0.95rem; }
+  .p1 li { display: flex; align-items: center; gap: 0.35rem; }
+  .p1 li i { width: 12px; height: 12px; }
+
+  .lienzo { position: relative; outline: 2px solid var(--malva); min-height: 0; flex: 0 1 auto; }
+  .lienzo :global(img) { width: 100%; height: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: top; }
+  .lienzo b { position: absolute; width: 12px; height: 12px; background: var(--papel); border: 2px solid var(--malva); translate: -50% -50%; top: 0; left: 0; }
+  .lienzo b:nth-of-type(2) { left: 100%; } .lienzo b:nth-of-type(3) { top: 100%; } .lienzo b:nth-of-type(4) { top: 100%; left: 100%; }
+  .paleta { display: flex; gap: 8px; }
+  .paleta i { width: 30px; height: 30px; border-radius: 50%; }
+  .copy { display: grid; gap: 8px; }
+  .copy i { height: 8px; background: var(--lila); transform-origin: left; } .copy i:last-child { width: 55%; }
+
+  .nota { font-size: 1.55rem; color: var(--ciruela); }
+
+  /* cada pantalla se completa cuando le toca */
+  :global(.anima) .campo i, :global(.anima) .copy i { animation: llena 0.6s ease-out var(--d, 0.5s) backwards; }
+  :global(.anima) [data-paso='1'] .dias i:is(.p, .h, .r) { animation: aparece 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) backwards; }
+  :global(.anima) [data-paso='2'] .copy i { animation-name: llena2; }
+  :global(.anima) [data-paso='2'] .lienzo { animation: ajusta 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) 0.4s backwards; }
+  .curva { stroke-dasharray: 1; }
+  :global(.anima) [data-paso='3'] .curva { animation: dibuja 1.3s ease-in-out 0.4s backwards; }
+  :global(.anima) [data-paso='3'] .nota { animation: aparece 0.35s ease-out var(--d) backwards; }
+  @keyframes llena { from { transform: scaleX(0); } }
+  @keyframes llena2 { from { transform: scaleX(0); } }
+  @keyframes aparece { from { opacity: 0; scale: 0.5; } }
+  @keyframes ajusta { from { scale: 0.7; rotate: -6deg; } }
+  @keyframes dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  @media (max-width: 860px) {
+    .proceso { display: block; position: relative; }
+    .fija { top: 4.6rem; height: 47svh; margin-bottom: 1rem; z-index: 2; background: var(--lavanda); margin-inline: calc(var(--margen) * -1); }
+    .proceso { display: flex; flex-direction: column; }
+    .fija { order: -1; }
+    .celu { height: 520px; scale: 0.68; margin-block: -90px; }
+    ol > li { min-height: 46svh; gap: 1.3rem; align-items: flex-start; padding-top: 1.5rem; }
+    ol > li:last-child { min-height: 34svh; }
+    .numero { font-size: 6rem; }
+    ol p { font-size: 1.15rem; }
+  }
+</style>

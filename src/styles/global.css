@@ -1,0 +1,39 @@
+:root {
+  --crema: #f5efe6; --papel: #fbf8f3; --beige: #e6d9c6;
+  --lavanda: #e4daec; --lila: #c3b1d3; --malva: #9a86ae; --malva-texto: #75608b;
+  --ciruela: #4f4259; --ciruela-2: #63556e; --tinta: #4a3e33;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', Arial, sans-serif;
+  --mano: 'Caveat', cursive;
+  --margen: clamp(1.5rem, 6vw, 6rem);
+  --aire: clamp(5rem, 10vw, 8.5rem);
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.6 var(--sans); color: var(--tinta); background: var(--crema); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ciruela); line-height: 1; font-feature-settings: 'lnum' 1; text-wrap: balance; }
+h2 { font-size: clamp(2.9rem, 6vw, 4.75rem); letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--malva); outline-offset: 4px; }
+::selection { background: var(--lila); color: var(--ciruela); }
+
+.seccion { position: relative; padding: var(--aire) var(--margen); overflow: clip; scroll-margin-top: 0; }
+.dentro { position: relative; max-width: 1180px; margin-inline: auto; }
+.papel { background-color: var(--crema); }
+.lavanda { background-color: var(--lavanda); }
+.oscura { background-color: var(--ciruela); color: var(--papel); }
+.oscura h2 { color: var(--papel); }
+.mano { font-family: var(--mano); font-weight: 600; line-height: 1.15; }
+
+.boton { display: inline-block; padding: 0.85rem 1.7rem; background: var(--ciruela); color: var(--papel); text-decoration: none; font-weight: 500; transition: background-color 0.2s; }
+.boton:hover { background: var(--ciruela-2); }
+.boton.claro { background: var(--lila); color: var(--ciruela); }
+.boton.claro:hover { background: var(--lavanda); }
+
+.cinta { position: absolute; width: 130px; height: 34px; background: rgb(195 177 211 / 0.75); z-index: 3; }
+
+html:not(.anima) { scroll-behavior: auto; }
+html:not(.anima) * { transition: none !important; animation: none !important; }

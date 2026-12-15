@@ -1,0 +1,42 @@
+---
+// Pared de posteos reales que se mueve sola en la portada
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const fotos = import.meta.glob<{ default: ImageMetadata }>('@/assets/posteos/*.webp', { eager: true });
+const todas = Object.entries(fotos).map(([ruta, f]) => ({ img: f.default, nombre: ruta.split('/').pop()! }));
+const de = (n: string) => todas.find((f) => f.nombre === `${n}.webp`)!.img;
+const columnas = [
+  ['munay-locro', 'rafaela-mercado', 'optica-reloj', 'munay-desayunos', 'optica-accesorios', 'rafaela-bonos'],
+  ['munay-caramelos', 'optica-lentes-de-sol', 'rafaela-herramientas', 'munay-frutos-secos', 'optica-anteojos-joyas', 'munay-celiaquia'],
+  ['rafaela-dolarizar', 'munay-alimentos', 'optica-marcos', 'rafaela-mercado', 'munay-locro', 'optica-reloj'],
+  ['optica-accesorios', 'munay-celiaquia', 'rafaela-bonos', 'optica-lentes-de-sol', 'munay-desayunos', 'rafaela-herramientas'],
+];
+---
+
+<div class="muro" aria-hidden="true">
+  <div class="plano">
+    {columnas.map((col, i) => (
+      <div class:list={['columna', { sube: i % 2 === 0 }]} style={`--dura:${58 + i * 9}s`}>
+        {[...col, ...col].map((n) => <Image src={de(n)} alt="" width={238} loading="eager" />)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .muro { position: absolute; inset: 0 0 0 auto; width: 62%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 28%); pointer-events: none; }
+  .plano { position: absolute; top: -18%; right: -5%; display: flex; gap: 18px; rotate: 7deg; transform: translate(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -16px)); transition: transform 0.5s ease-out; }
+  .columna { display: flex; flex: none; flex-direction: column; width: clamp(150px, 13.5vw, 225px); }
+  .columna :global(img) { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: top; margin-bottom: 18px; box-shadow: 0 8px 20px rgb(79 66 89 / 0.18); }
+  .columna { transform: translateY(-50%); }
+  .columna.sube { transform: none; }
+  :global(.anima) .columna { animation: baja var(--dura) linear infinite; }
+  :global(.anima) .columna.sube { animation-name: sube; }
+  :global(.anima .quieta) .columna { animation-play-state: paused; }
+  @keyframes sube { to { transform: translateY(-50%); } }
+  @keyframes baja { from { transform: translateY(-50%); } to { transform: none; } }
+  @media (max-width: 860px) {
+    .muro { width: 100%; top: auto; height: 600px; mask-image: linear-gradient(transparent, #000 22%); }
+    .plano { right: 50%; translate: 50% 0; }
+  }
+</style>
