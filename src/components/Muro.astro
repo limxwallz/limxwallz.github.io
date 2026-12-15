@@ -16,7 +16,7 @@ const columnas = [
 <div class="muro" aria-hidden="true">
   <div class="plano">
     {columnas.map((col, i) => (
-      <div class:list={['columna', { sube: i % 2 === 0 }]} style={`--dura:${58 + i * 9}s`}>
+      <div class:list={['columna', { sube: i % 2 === 0 }]} style={`--dura:${30 + i * 5}s`}>
         {[...col, ...col].map((n) => <Image src={de(n)} alt="" width={238} loading="eager" />)}
       </div>
     ))}
@@ -32,9 +32,9 @@ const columnas = [
   .columna.sube { transform: none; }
   :global(.anima) .columna { animation: baja var(--dura) linear infinite; }
   :global(.anima) .columna.sube { animation-name: sube; }
-  :global(.anima .quieta) .columna { animation-play-state: paused; }
   @keyframes sube { to { transform: translateY(-50%); } }
   @keyframes baja { from { transform: translateY(-50%); } to { transform: none; } }
+  @media (max-width: 1150px) { .muro { width: 54%; } .plano { right: -12%; } }
   @media (max-width: 860px) {
     .muro { width: 100%; top: auto; height: 600px; mask-image: linear-gradient(transparent, #000 22%); }
     .plano { right: 50%; translate: 50% 0; }

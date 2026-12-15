@@ -32,3 +32,14 @@
 @keyframes cae { from { opacity: 0; translate: 40px -90px; rotate: 14deg; } }
 @keyframes pega { from { opacity: 0; scale: 1.5; } }
 @keyframes estampa { from { opacity: 0; scale: 1.9; } }
+
+/* Movimiento continuo */
+.anima .sello svg { animation: gira 16s linear infinite; }
+.anima .polaroid { animation: hamaca 5s ease-in-out 1.2s infinite alternate; transform-origin: 50% 0; }
+.anima .ticket { animation: hamaca 5.5s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.anima .celus .pantalla { animation: flota 4.5s ease-in-out infinite alternate; }
+.anima .celus li:nth-child(2) .pantalla { animation-delay: -2.2s; }
+.quieta, .quieta * { animation-play-state: paused !important; }
+@keyframes gira { to { rotate: 360deg; } }
+@keyframes hamaca { from { rotate: -1.6deg; } to { rotate: 2.2deg; } }
+@keyframes flota { from { translate: 0 -8px; } to { translate: 0 10px; } }

@@ -26,12 +26,11 @@ const og = Astro.site ? new URL(`${base}compartir.jpg`, Astro.site).href : undef
       }}
     />
     <script is:inline>
-      // Anima salvo que el dispositivo pida menos movimiento. En ese caso se puede activar con el botón (o con ?animar en el link).
-      let activado = false;
-      try { activado = localStorage.getItem('movimiento') === 'si'; } catch {}
+      // El movimiento viene encendido (decisión de Li). Quien lo pausa, lo encuentra pausado la próxima vez.
+      let pausado = false;
+      try { pausado = localStorage.getItem('movimiento') === 'no'; } catch {}
       document.documentElement.classList.add('js');
-      if (activado || !matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('animar'))
-        document.documentElement.classList.add('anima');
+      if (!pausado) document.documentElement.classList.add('anima');
     </script>
     <meta name="theme-color" content="#f5efe6" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />

@@ -46,25 +46,17 @@ if (!quieto) {
     }, 0.6);
   });
 
-  // Las cintas y el sello se mueven con el scroll
-  const bandas = [...document.querySelectorAll<HTMLElement>('[data-banda]')];
-  const sello = document.querySelector<HTMLElement>('.sello svg');
+  // La frase se ilumina con el scroll
   const frase = document.querySelector<HTMLElement>('[data-frase]');
   const palabras = [...(frase?.querySelectorAll('span') ?? [])];
   let pendiente = false;
   const mover = () => {
     pendiente = false;
-    bandas.forEach((banda, i) => {
-      const avance = 1 - banda.getBoundingClientRect().top / innerHeight; // 0 al entrar, 1 al salir
-      const limitado = Math.max(0, Math.min(1, avance));
-      banda.style.setProperty('--avance', `${-(i % 2 ? 1 - limitado : limitado) * 340}px`);
-    });
     if (frase) {
       const caja = frase.getBoundingClientRect();
       const p = (innerHeight * 0.85 - caja.top) / (innerHeight * 0.35 + caja.height);
       palabras.forEach((w, i) => w.classList.toggle('leida', p * palabras.length > i));
     }
-    if (sello) sello.style.rotate = `${scrollY * 0.18}deg`;
   };
   addEventListener('scroll', () => {
     if (pendiente) return;
@@ -117,22 +109,22 @@ if (marcas) {
 // Portada: pausa y profundidad con el mouse
 const portada = document.querySelector<HTMLElement>('[data-portada]');
 const pausa = document.querySelector<HTMLButtonElement>('[data-pausa]');
-if (quieto && pausa) pausa.textContent = '✦ Activar movimiento';
+const pintar = (parado: boolean) => {
+  if (!pausa) return;
+  pausa.textContent = parado ? '▶' : '❚❚';
+  pausa.setAttribute('aria-label', parado ? 'Activar movimiento' : 'Pausar movimiento');
+};
+pintar(quieto);
 pausa?.addEventListener('click', () => {
-  if (quieto) {
-    try { localStorage.setItem('movimiento', 'si'); } catch { /* sin almacenamiento: alcanza con el link */ }
-    const url = new URL(location.href);
-    url.searchParams.set('animar', '');
-    url.hash = '';
-    location.href = url.href;
-    return;
-  }
-  const quieta = portada!.classList.toggle('quieta');
-  pausa.textContent = quieta ? 'Reanudar movimiento' : 'Pausar movimiento';
+  const parado = quieto || document.documentElement.classList.contains('quieta');
+  try { localStorage.setItem('movimiento', parado ? 'si' : 'no'); } catch { /* sin almacenamiento */ }
+  if (quieto) return location.reload();
+  document.documentElement.classList.toggle('quieta', !parado);
+  pintar(!parado);
 });
 if (!quieto && portada) {
   portada.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || portada.classList.contains('quieta')) return;
+    if (e.pointerType !== 'mouse' || document.documentElement.classList.contains('quieta')) return;
     portada.style.setProperty('--mx', String((e.clientX / innerWidth - 0.5) * 2));
     portada.style.setProperty('--my', String((e.clientY / innerHeight - 0.5) * 2));
   });

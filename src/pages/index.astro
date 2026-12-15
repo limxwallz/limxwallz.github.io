@@ -21,9 +21,9 @@ const marcas = [
 ---
 
 <Base>
+  <button class="pausa" type="button" data-pausa aria-label="Pausar movimiento">❚❚</button>
   <section id="inicio" class="seccion papel portada" data-portada>
     <Muro />
-    <button class="pausa" type="button" data-pausa>Pausar movimiento</button>
     <div class="dentro">
       <div class="presenta">
         <h1><span class="soy">Soy</span> <span class="nom">Brisa</span> <span class="bono">Bono</span></h1>
@@ -134,9 +134,8 @@ const marcas = [
 
   /* portada */
   .portada { min-height: min(100svh, 860px); display: grid; align-items: center; padding-top: 7rem; padding-bottom: 5rem; }
-  .pausa { position: absolute; z-index: 4; right: var(--margen); bottom: 1.2rem; display: none; padding: 0.45rem 0.9rem; border: 0; background: var(--papel); color: var(--ciruela); font: 500 0.95rem var(--sans); cursor: pointer; }
+  .pausa { position: fixed; z-index: 30; right: 1rem; bottom: 1rem; display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--lila); color: var(--ciruela); font: 500 0.85rem/1 var(--sans); cursor: pointer; box-shadow: 0 4px 14px rgb(79 66 89 / 0.3); }
   :global(.js) .pausa { display: block; }
-  :global(.js:not(.anima)) .pausa { position: fixed; z-index: 30; right: 1.2rem; padding: 0.8rem 1.3rem; background: var(--lila); font-size: 1.05rem; box-shadow: 0 6px 20px rgb(79 66 89 / 0.35); }
   .portada .dentro { width: 100%; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
   h1 { font-size: clamp(5.2rem, 12vw, 10rem); line-height: 0.82; letter-spacing: -0.025em; }
   .soy { display: block; font-size: 0.24em; font-style: italic; letter-spacing: 0; line-height: 1.2; color: var(--malva-texto); }
@@ -213,6 +212,7 @@ const marcas = [
   dd a { display: inline-block; padding: 0.3rem 0; text-decoration-color: var(--lila); text-underline-offset: 4px; overflow-wrap: anywhere; }
   dd a:hover { text-decoration-color: var(--ciruela); }
 
+  @media (min-width: 861px) and (max-width: 1150px) { .lema { max-width: 20rem; } .apodo { margin-left: 0; font-size: 1.9rem; } }
   @media (max-width: 860px) {
     .portada .dentro, .sobre .dentro, .cambio .dentro, 
     .contacto .dentro, .marcas .dentro { grid-template-columns: minmax(0, 1fr); }

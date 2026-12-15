@@ -5,7 +5,7 @@ const { palabras, tono, giro } = Astro.props;
 const vueltas = [0, 1, 2, 3, 4, 5, 6].slice(0, palabras.length > 6 ? 3 : 7);
 ---
 
-<div data-banda class:list={['banda', tono]} style={`rotate:${giro}deg`}>
+<div data-banda class:list={['banda', tono]} style={`rotate:${giro}deg;--dura:${palabras.length * 2.6}s`}>
   {vueltas.map((v) => (
     <ul aria-hidden={v > 0 ? 'true' : undefined}>{palabras.map((p) => <li>{p}</li>)}</ul>
   ))}
@@ -15,6 +15,9 @@ const vueltas = [0, 1, 2, 3, 4, 5, 6].slice(0, palabras.length > 6 ? 3 : 7);
   .banda { display: flex; margin-inline: calc(50% - 50vw - 40px); padding: 0.85rem 0; overflow: hidden; white-space: nowrap; font: italic 500 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--serif); }
   .lavanda { background: var(--lavanda); color: var(--ciruela); }
   .ciruela { background: var(--ciruela); color: var(--papel); }
-  ul { display: flex; flex: none; transform: translateX(var(--avance, 0)); }
+  ul { display: flex; flex: none; }
+  :global(.anima) ul { animation: corre var(--dura) linear infinite; }
+  :global(.anima) .ciruela ul { animation-direction: reverse; }
+  @keyframes corre { to { transform: translateX(-100%); } }
   li::after { content: '✦'; font: normal 1.1rem var(--sans); margin: 0 1.1rem; vertical-align: 0.15em; opacity: 0.8; }
 </style>
