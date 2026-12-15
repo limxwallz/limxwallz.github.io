@@ -16,7 +16,24 @@ const links = [
     <ul>{links.map(([url, texto]) => <li><a href={url}>{texto}</a></li>)}</ul>
   </nav>
   <a class="boton" href={wa(whatsapp.numero, mensajes.hola)}>Escribime</a>
+  <details class="menu" data-menu>
+    <summary aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="r1" d="M3 8h18" /><path class="r2" d="M3 16h18" /></svg></summary>
+    <nav aria-label="Secciones">
+      <ul>{[...links, ['#contacto', 'Contacto']].map(([url, texto]) => <li><a href={url}>{texto}</a></li>)}</ul>
+    </nav>
+  </details>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]')!;
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>
 
 <style>
   header { transition: background-color 0.3s, padding 0.3s; }
@@ -29,5 +46,20 @@ const links = [
   li a { display: block; padding: 0.5rem 0; text-decoration: none; }
   li a:hover { text-decoration: underline; text-decoration-color: var(--malva); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .boton { padding: 0.6rem 1.2rem; }
-  @media (max-width: 760px) { nav { display: none; } }
+  .menu { display: none; }
+  @media (max-width: 760px) {
+    header { gap: 0.5rem; }
+    header > nav { display: none; }
+    .menu { display: block; margin-right: -0.6rem; }
+    summary { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ciruela); cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary svg { width: 28px; }
+    summary path { transform-origin: center; transition: transform 0.25s; }
+    .menu[open] .r1 { transform: translateY(4px) rotate(45deg); }
+    .menu[open] .r2 { transform: translateY(-4px) rotate(-45deg); }
+    .menu nav { position: absolute; inset: 100% 0 auto; padding: 0.5rem var(--margen) 1.5rem; background: var(--papel); box-shadow: 0 14px 24px rgb(79 66 89 / 0.16); }
+    .menu ul { display: block; }
+    .menu li + li { border-top: 1px dashed var(--lila); }
+    .menu li a { padding: 0.7rem 0; font: 500 1.8rem/1.2 var(--serif); color: var(--ciruela); }
+  }
 </style>

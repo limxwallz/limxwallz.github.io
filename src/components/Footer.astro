@@ -7,4 +7,5 @@ const { nombre } = (await getEntry('config', 'site'))!.data;
 
 <style>
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding: 1.5rem var(--margen); background: var(--ciruela); color: var(--lila); font-size: 1rem; }
+  @media (min-width: 861px) { footer { padding-right: max(var(--margen), 5.5rem); } }
 </style>

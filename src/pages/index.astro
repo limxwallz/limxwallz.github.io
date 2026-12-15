@@ -21,9 +21,9 @@ const marcas = [
 ---
 
 <Base>
-  <button class="pausa" type="button" data-pausa aria-label="Pausar movimiento">❚❚</button>
   <section id="inicio" class="seccion papel portada" data-portada>
     <Muro />
+    <button class="pausa" type="button" data-pausa aria-label="Pausar movimiento">❚❚</button>
     <div class="dentro">
       <div class="presenta">
         <h1><span class="soy">Soy</span> <span class="nom">Brisa</span> <span class="bono">Bono</span></h1>
@@ -217,6 +217,7 @@ const marcas = [
     .portada .dentro, .sobre .dentro, .cambio .dentro, 
     .contacto .dentro, .marcas .dentro { grid-template-columns: minmax(0, 1fr); }
     .portada { padding-top: 6.5rem; }
+    .pausa { position: absolute; z-index: 4; right: auto; left: var(--margen); bottom: 1.2rem; }
     .foto { margin-top: 1.5rem; width: min(330px, 84%); }
     .sello { width: 124px; right: -22px; bottom: -84px; }
     .celus { grid-column: 1; grid-row: auto; margin-top: 1.5rem; justify-content: flex-start; margin-inline: calc(var(--margen) * -1); padding: 1rem var(--margen) 1.5rem; overflow-x: auto; scroll-snap-type: x proximity; }
@@ -227,5 +228,20 @@ const marcas = [
     .apodo { margin-left: 0; font-size: 1.75rem; }
     .dicen { white-space: nowrap; }
     dt { width: 100%; }
+    dl div { padding: 0.6rem 0; }
+    dd a { padding: 0.6rem 0; }
+    .ticket { padding: 1.6rem 1.5rem; }
+    .trabajo .mano, .contacto p.mano { font-size: 1.9rem; }
+  }
+  @media (max-width: 374px) {
+    .trabajo .mano { font-size: 1.7rem; }
+    .portada { padding-top: 5.4rem; }
+    h1 { font-size: 4.6rem; }
+    .apodo { font-size: 1.6rem; margin-top: 0.4rem; }
+    .lema { margin: 0.9rem 0 1.1rem; font-size: 1.15rem; }
+    .lema strong { font-size: 2.2rem; }
+    .boton { padding-inline: 1.2rem; }
+    .sello { width: 100px; right: -14px; bottom: -92px; }
+    .cambio ul { font-size: 1.75rem; }
   }
 </style>
